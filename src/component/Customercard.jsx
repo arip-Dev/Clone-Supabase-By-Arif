@@ -1,7 +1,7 @@
 import React from 'react';
 
 // ==========================================
-// 1. DATA PELANGGAN & GAMBAR (Diambil dari Supabase)
+// 1. DATA PELANGGAN & GAMBAR
 // ==========================================
 const CustomerLogos = [
   { name: 'Quivr', imgUrl: 'https://supabase.com/_next/image?url=%2Fimages%2Fcustomers%2Flogos%2Fquivr.png&w=640&q=75', link: '#' },
@@ -37,8 +37,8 @@ const CustomerStories = [
 // ==========================================
 const LogoCard = ({ logo }) => {
   const CardContent = (
-    <div className="group/panel relative rounded-lg md:rounded-xl p-px bg-background-surface-75 bg-linear-to-b from-border to-border/50 dark:to-surface-100 transition-all hover:shadow-md flex items-center justify-center hover:bg-none hover:bg-stronger! w-full md:w-[250px] h-full grow pointer-events-none">
-      <div className="relative z-10 w-full h-full rounded-[7px] md:rounded-[11px] bg-background-surface-75 overflow-hidden text-foreground-light flex items-center justify-center">
+    <div className="group/panel relative rounded-lg md:rounded-xl p-px bg-background-surface-75 bg-linear-to-b from-border to-border/50 dark:to-surface-100 transition-all hover:shadow-md flex items-center justify-center hover:bg-none hover:bg-stronger! w-full md:w-[250px] h-full flex-1 pointer-events-none">
+      <div className="relative z-10 w-full h-full rounded-[7px] md:rounded-[11px] bg-background-surface-75 overflow-hidden text-foreground-light flex items-center justify-center py-4">
         <img alt={logo.name} width="300" height="150" loading="lazy" decoding="async" className="w-full opacity-50 group-hover/panel:opacity-75 transition-opacity max-w-[140px] filter dark:invert" style={{ color: 'transparent' }} src={logo.imgUrl} />
         <div className="absolute z-10 inset-0 w-full h-full pointer-events-none opacity-20"></div>
       </div>
@@ -47,10 +47,9 @@ const LogoCard = ({ logo }) => {
 
   if (logo.link) {
     return (
-      <a className="col-span-12 md:col-span-4 w-full h-full grow cursor-pointer" href={logo.link}>
-        {/* Hapus pointer-events-none jika ada link */}
-        <div className="group/panel relative rounded-lg md:rounded-xl p-px bg-background-surface-75 bg-linear-to-b from-border to-border/50 dark:to-surface-100 transition-all hover:shadow-md flex items-center justify-center hover:bg-none hover:bg-stronger! w-full md:w-[250px] h-full grow">
-          <div className="relative z-10 w-full h-full rounded-[7px] md:rounded-[11px] bg-background-surface-75 overflow-hidden text-foreground-light flex items-center justify-center">
+      <a className="w-full h-full flex flex-1 cursor-pointer" href={logo.link}>
+        <div className="group/panel relative rounded-lg md:rounded-xl p-px bg-background-surface-75 bg-linear-to-b from-border to-border/50 dark:to-surface-100 transition-all hover:shadow-md flex items-center justify-center hover:bg-none hover:bg-stronger! w-full md:w-[250px] h-full">
+          <div className="relative z-10 w-full h-full rounded-[7px] md:rounded-[11px] bg-background-surface-75 overflow-hidden text-foreground-light flex items-center justify-center py-4">
             <img alt={logo.name} width="300" height="150" loading="lazy" decoding="async" className="w-full opacity-50 group-hover/panel:opacity-75 transition-opacity max-w-[140px] filter dark:invert" style={{ color: 'transparent' }} src={logo.imgUrl} />
             <div className="absolute z-10 inset-0 w-full h-full pointer-events-none opacity-20"></div>
           </div>
@@ -66,9 +65,9 @@ const LogoCard = ({ logo }) => {
 // 3. KOMPONEN KARTU BESAR (Cerita Pelanggan)
 // ==========================================
 const StoryCard = ({ story }) => (
-  <a className="col-span-12 md:col-span-4 w-full md:w-[450px] h-full" href={story.link}>
+  <a className="w-full md:w-[450px] h-full flex" href={story.link}>
     <div className="group/panel rounded-lg md:rounded-xl p-px bg-background-surface-75 bg-linear-to-b from-border to-border/50 dark:to-surface-100 hover:shadow-md flex items-center justify-center hover:bg-none hover:bg-stronger! relative w-full h-full group cursor-pointer overflow-hidden text-left transition">
-      <div className="relative z-10 w-full rounded-[7px] md:rounded-[11px] bg-background-surface-75 overflow-hidden text-foreground-light h-full p-4 md:p-8 flex flex-col gap-6 justify-between">
+      <div className="relative z-10 w-full rounded-[7px] md:rounded-[11px] bg-background-surface-75 overflow-hidden text-foreground-light h-full p-6 md:p-8 flex flex-col gap-6 justify-between">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-right not-sr-only absolute top-8 right-8 -rotate-45 stroke-1 -translate-x-1 translate-y-1 opacity-0 transition-all group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0">
           <path d="M5 12h14"></path>
           <path d="m12 5 7 7-7 7"></path>
@@ -86,12 +85,34 @@ const StoryCard = ({ story }) => (
 );
 
 // ==========================================
-// 4. KOMPONEN UTAMA (Yang diexport)
+// 4. KOMPONEN UTAMA
 // ==========================================
 export default function CustomersMarquee() {
   return (
     <div id="customers" className="overflow-hidden pb-16 md:pb-24 font-pertama">
       
+      {/* Definisi Style untuk menyembunyikan scrollbar di Mobile */}
+      <style>
+        {`
+          .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+          }
+          .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+          }
+          
+          /* Animasi Marquee Horizontal untuk Desktop */
+          @keyframes marqueeLeft {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+          }
+          .animate-marquee-left {
+            animation: marqueeLeft 50s linear infinite;
+          }
+        `}
+      </style>
+
       {/* HEADER SECTION */}
       <div className="sm:py-18 container relative mx-auto px-6 py-16 md:py-24 lg:px-16 lg:py-24 xl:px-20 pb-8! w-full flex gap-4 justify-between flex-col xl:flex-row xl:items-end">
         <div className="xl:w-1/2">
@@ -108,133 +129,129 @@ export default function CustomersMarquee() {
         </div>
         
         <div className="flex gap-2">
-          <a data-size="tiny" type="button" tabIndex="0" className="relative justify-center cursor-pointer inline-flex items-center space-x-2 text-center font-regular ease-out duration-200 rounded-md outline-hidden transition-all outline-0 focus-visible:outline-4 focus-visible:outline-offset-1 border bg-brand-400 dark:bg-brand-500 hover:bg-brand/80 dark:hover:bg-brand/50 text-foreground border-brand-500/75 dark:border-brand/30 hover:border-brand-600 dark:hover:border-brand focus-visible:outline-brand-600 data-[state=open]:bg-brand-400/80 dark:data-[state=open]:bg-brand-500/80 data-[state=open]:outline-brand-600 text-xs px-2.5 py-1 h-[26px]" href="/customers">
+          <a data-size="tiny" type="button" tabIndex="0" className="relative justify-center cursor-pointer inline-flex items-center space-x-2 text-center font-regular ease-out duration-200 rounded-md outline-hidden transition-all outline-0 focus-visible:outline-4 focus-visible:outline-offset-1 border bg-brand-400 dark:bg-brand-500 hover:bg-brand/80 dark:hover:bg-brand/50 text-foreground border-brand-500/75 dark:border-brand/30 hover:border-brand-600 dark:hover:border-brand focus-visible:outline-brand-600 text-xs px-2.5 py-1 h-[26px]" href="/customers">
             <span className="truncate">View all stories</span>
           </a>
-          <a data-size="tiny" type="button" tabIndex="0" className="relative justify-center cursor-pointer inline-flex items-center space-x-2 text-center font-regular ease-out duration-200 rounded-md outline-hidden transition-all outline-0 focus-visible:outline-4 focus-visible:outline-offset-1 border text-foreground bg-alternative dark:bg-muted hover:bg-selection border-strong hover:border-stronger focus-visible:outline-brand-600 data-[state=open]:bg-selection data-[state=open]:outline-brand-600 data-[state=open]:border-button-hover text-xs px-2.5 py-1 h-[26px]" href="/events">
+          <a data-size="tiny" type="button" tabIndex="0" className="relative justify-center cursor-pointer inline-flex items-center space-x-2 text-center font-regular ease-out duration-200 rounded-md outline-hidden transition-all outline-0 border text-foreground bg-alternative dark:bg-muted hover:bg-selection border-strong hover:border-stronger text-xs px-2.5 py-1 h-[26px]" href="/events">
             <span className="truncate">View events</span>
           </a>
         </div>
       </div>
 
-      {/* MOBILE MARQUEE (Swiper Mockup) */}
-      <div className="md:hidden w-full h-[230px]">
-        <div className="swiper swiper-initialized swiper-horizontal px-6! w-full h-full overflow-visible swiper-backface-hidden">
-          <div className="swiper-wrapper" style={{ transform: 'translate3d(0px, 0px, 0px)' }}>
-            
-            <div className="swiper-slide swiper-slide-active flex w-full h-full! w-[250px]!" style={{ marginRight: '12px' }}>
-              <div className="flex flex-col h-full! gap-3 w-[250px]">
-                <LogoCard logo={CustomerLogos[0]} />
-                <LogoCard logo={CustomerLogos[1]} />
-              </div>
-            </div>
-            
-            <div className="swiper-slide swiper-slide-next flex w-full h-full! w-[250px]!" style={{ marginRight: '12px' }}>
-              <div className="flex flex-col h-full! gap-3 w-[250px]">
-                <LogoCard logo={CustomerLogos[2]} />
-                <LogoCard logo={CustomerLogos[3]} />
-              </div>
-            </div>
-
-            <div className="swiper-slide flex h-full! w-full max-w-[450px]" style={{ marginRight: '12px' }}>
-              <div className="flex flex-col h-full! gap-3 w-full">
-                <StoryCard story={CustomerStories[0]} />
-              </div>
-            </div>
-
-            <div className="swiper-slide flex w-full h-full! w-[250px]!" style={{ marginRight: '12px' }}>
-              <div className="flex flex-col h-full! gap-3 w-[250px]">
-                <LogoCard logo={CustomerLogos[4]} />
-                <LogoCard logo={CustomerLogos[5]} />
-              </div>
-            </div>
-
-            <div className="swiper-slide flex h-full! w-full max-w-[450px]" style={{ marginRight: '12px' }}>
-              <div className="flex flex-col h-full! gap-3 w-full">
-                <StoryCard story={CustomerStories[1]} />
-              </div>
-            </div>
-
-            <div className="swiper-slide flex w-full h-full! w-[250px]!" style={{ marginRight: '12px' }}>
-              <div className="flex flex-col h-full! gap-3 w-[250px]">
-                <LogoCard logo={CustomerLogos[6]} />
-                <LogoCard logo={CustomerLogos[7]} />
-              </div>
-            </div>
-
-            <div className="swiper-slide flex h-full! w-full max-w-[450px]" style={{ marginRight: '12px' }}>
-              <div className="flex flex-col h-full! gap-3 w-full">
-                <StoryCard story={CustomerStories[2]} />
-              </div>
-            </div>
-
+      {/* --- MOBILE MARQUEE (Solusi: Flexbox + Scroll Snap) --- */}
+      <div className="md:hidden w-full overflow-hidden">
+        {/* Container Horizontal Scroll */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 px-6 pb-6 hide-scrollbar h-[250px]">
+          
+          {/* Item 1: Dua Logo */}
+          <div className="w-[70vw] sm:w-[250px] shrink-0 snap-center flex flex-col gap-3 h-full">
+            <LogoCard logo={CustomerLogos[0]} />
+            <LogoCard logo={CustomerLogos[1]} />
           </div>
+          
+          {/* Item 2: Dua Logo */}
+          <div className="w-[70vw] sm:w-[250px] shrink-0 snap-center flex flex-col gap-3 h-full">
+            <LogoCard logo={CustomerLogos[2]} />
+            <LogoCard logo={CustomerLogos[3]} />
+          </div>
+
+          {/* Item 3: Satu Cerita (Story) */}
+          <div className="w-[85vw] sm:w-[350px] shrink-0 snap-center flex h-full">
+            <StoryCard story={CustomerStories[0]} />
+          </div>
+
+          {/* Item 4: Dua Logo */}
+          <div className="w-[70vw] sm:w-[250px] shrink-0 snap-center flex flex-col gap-3 h-full">
+            <LogoCard logo={CustomerLogos[4]} />
+            <LogoCard logo={CustomerLogos[5]} />
+          </div>
+
+          {/* Item 5: Satu Cerita (Story) */}
+          <div className="w-[85vw] sm:w-[350px] shrink-0 snap-center flex h-full">
+            <StoryCard story={CustomerStories[1]} />
+          </div>
+
+          {/* Item 6: Dua Logo */}
+          <div className="w-[70vw] sm:w-[250px] shrink-0 snap-center flex flex-col gap-3 h-full">
+            <LogoCard logo={CustomerLogos[6]} />
+            <LogoCard logo={CustomerLogos[7]} />
+          </div>
+
+          {/* Item 7: Satu Cerita (Story) */}
+          <div className="w-[85vw] sm:w-[350px] shrink-0 snap-center flex h-full">
+            <StoryCard story={CustomerStories[2]} />
+          </div>
+
         </div>
       </div>
 
-      {/* DESKTOP INFINITE MARQUEE (Animated) */}
-      {/* Terdapat 2 block marquee identik yang digabungkan untuk animasi infinite seamless */}
-      <div className="group/tw-marquee w-full items-stretch h-[300px] min-w-[300px] flex-nowrap mb-16 md:mb-24 lg:mb-24 gap-4 hidden md:flex">
+      {/* --- DESKTOP INFINITE MARQUEE --- */}
+      <div className="group/tw-marquee w-full h-[250px] overflow-hidden hidden md:block mt-8">
         
-        {/* Blok Marquee 1 */}
-        <div className="relative left-0 z-10 w-auto h-full flex items-end motion-safe:run motion-safe:animate-[marquee_50000ms_linear_both_infinite] group-hover/tw-marquee:pause will-change-transform transition-transform gap-4">
-          <div className="flex flex-col h-full! gap-4 w-[250px]">
-            <LogoCard logo={CustomerLogos[0]} />
-            <LogoCard logo={CustomerLogos[1]} />
+        {/* Wadah yang bergerak */}
+        <div className="flex w-max animate-marquee-left hover:pause will-change-transform h-full">
+          
+          {/* Set Pertama */}
+          <div className="flex gap-4 pr-4 h-full">
+            <div className="flex flex-col gap-4 w-[250px] h-full">
+              <LogoCard logo={CustomerLogos[0]} />
+              <LogoCard logo={CustomerLogos[1]} />
+            </div>
+            <div className="flex flex-col gap-4 w-[250px] h-full">
+              <LogoCard logo={CustomerLogos[2]} />
+              <LogoCard logo={CustomerLogos[3]} />
+            </div>
+            <div className="flex w-[450px] h-full">
+              <StoryCard story={CustomerStories[0]} />
+            </div>
+            <div className="flex flex-col gap-4 w-[250px] h-full">
+              <LogoCard logo={CustomerLogos[4]} />
+              <LogoCard logo={CustomerLogos[5]} />
+            </div>
+            <div className="flex w-[450px] h-full">
+              <StoryCard story={CustomerStories[1]} />
+            </div>
+            <div className="flex flex-col gap-4 w-[250px] h-full">
+              <LogoCard logo={CustomerLogos[6]} />
+              <LogoCard logo={CustomerLogos[7]} />
+            </div>
+            <div className="flex w-[450px] h-full">
+              <StoryCard story={CustomerStories[2]} />
+            </div>
           </div>
-          <div className="flex flex-col h-full! gap-4 w-[250px]">
-            <LogoCard logo={CustomerLogos[2]} />
-            <LogoCard logo={CustomerLogos[3]} />
-          </div>
-          <div className="flex flex-col h-full! gap-4 w-[450px]">
-            <StoryCard story={CustomerStories[0]} />
-          </div>
-          <div className="flex flex-col h-full! gap-4 w-[250px]">
-            <LogoCard logo={CustomerLogos[4]} />
-            <LogoCard logo={CustomerLogos[5]} />
-          </div>
-          <div className="flex flex-col h-full! gap-4 w-[450px]">
-            <StoryCard story={CustomerStories[1]} />
-          </div>
-          <div className="flex flex-col h-full! gap-4 w-[250px]">
-            <LogoCard logo={CustomerLogos[6]} />
-            <LogoCard logo={CustomerLogos[7]} />
-          </div>
-          <div className="flex flex-col h-full! gap-4 w-[450px]">
-            <StoryCard story={CustomerStories[2]} />
-          </div>
-        </div>
 
-        {/* Blok Marquee 2 (Duplikat untuk efek Infinite Scroll) */}
-        <div className="relative left-0 z-10 w-auto h-full flex items-end motion-safe:run motion-safe:animate-[marquee_50000ms_linear_both_infinite] group-hover/tw-marquee:pause will-change-transform transition-transform gap-4">
-          <div className="flex flex-col h-full! gap-4 w-[250px]">
-            <LogoCard logo={CustomerLogos[0]} />
-            <LogoCard logo={CustomerLogos[1]} />
+          {/* Set Kedua (Duplikat untuk efek infinite) */}
+          <div className="flex gap-4 pr-4 h-full">
+            <div className="flex flex-col gap-4 w-[250px] h-full">
+              <LogoCard logo={CustomerLogos[0]} />
+              <LogoCard logo={CustomerLogos[1]} />
+            </div>
+            <div className="flex flex-col gap-4 w-[250px] h-full">
+              <LogoCard logo={CustomerLogos[2]} />
+              <LogoCard logo={CustomerLogos[3]} />
+            </div>
+            <div className="flex w-[450px] h-full">
+              <StoryCard story={CustomerStories[0]} />
+            </div>
+            <div className="flex flex-col gap-4 w-[250px] h-full">
+              <LogoCard logo={CustomerLogos[4]} />
+              <LogoCard logo={CustomerLogos[5]} />
+            </div>
+            <div className="flex w-[450px] h-full">
+              <StoryCard story={CustomerStories[1]} />
+            </div>
+            <div className="flex flex-col gap-4 w-[250px] h-full">
+              <LogoCard logo={CustomerLogos[6]} />
+              <LogoCard logo={CustomerLogos[7]} />
+            </div>
+            <div className="flex w-[450px] h-full">
+              <StoryCard story={CustomerStories[2]} />
+            </div>
           </div>
-          <div className="flex flex-col h-full! gap-4 w-[250px]">
-            <LogoCard logo={CustomerLogos[2]} />
-            <LogoCard logo={CustomerLogos[3]} />
-          </div>
-          <div className="flex flex-col h-full! gap-4 w-[450px]">
-            <StoryCard story={CustomerStories[0]} />
-          </div>
-          <div className="flex flex-col h-full! gap-4 w-[250px]">
-            <LogoCard logo={CustomerLogos[4]} />
-            <LogoCard logo={CustomerLogos[5]} />
-          </div>
-          <div className="flex flex-col h-full! gap-4 w-[450px]">
-            <StoryCard story={CustomerStories[1]} />
-          </div>
-          <div className="flex flex-col h-full! gap-4 w-[250px]">
-            <LogoCard logo={CustomerLogos[6]} />
-            <LogoCard logo={CustomerLogos[7]} />
-          </div>
-          <div className="flex flex-col h-full! gap-4 w-[450px]">
-            <StoryCard story={CustomerStories[2]} />
-          </div>
-        </div>
 
+        </div>
       </div>
+      
     </div>
   );
 }

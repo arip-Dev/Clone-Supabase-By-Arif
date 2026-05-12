@@ -1,6 +1,6 @@
 import React from 'react';
 
-// 1. Data semua Tweet (Diekstrak agar kode React tidak kotor dan panjang)
+// 1. Data semua Tweet
 const tweets = [
   {
     handle: "nerdburn",
@@ -130,29 +130,25 @@ const tweets = [
   }
 ];
 
-// 2. Komponen Desain 1 Kartu Tweet (Bisa dipakai berulang kali)
+// 2. Komponen Desain 1 Kartu Tweet (Ditambah h-full agar tinggi kartu sejajar di Mobile)
 const TweetCard = ({ handle, image, text, url, wrapperClass = "" }) => (
   <a target="_blank" rel="noopener noreferrer" className={`font-pertama mb-4 z-0 break-inside-avoid-column block ${wrapperClass}`} href={url}>
-    <div className="bg-background-surface-75 border border-border group-hover/tweet-card:border-foreground-muted transition-colors rounded-2xl p-6 drop-shadow-xs">
+    <div className="bg-background-surface-75 border border-border group-hover/tweet-card:border-foreground-muted transition-colors rounded-2xl p-6 drop-shadow-xs h-full">
       <div className="relative">
         <div className="flex items-center gap-2">
-          <div className="h-10 w-10 overflow-hidden rounded-full border border-control">
+          <div className="h-10 w-10 overflow-hidden rounded-full border border-control shrink-0">
             <img
               alt={`@${handle} twitter image`}
               loading="lazy"
               width={64}
               height={64}
               decoding="async"
-              data-nimg="1"
-              style={{ color: 'transparent' }}
-              // Mengambil gambar langsung dari Supabase agar tidak rusak saat di-run lokal
-              srcSet={`https://supabase.com/_next/image?url=${image}&w=64&q=75 1x, https://supabase.com/_next/image?url=${image}&w=128&q=75 2x`}
+              className="object-cover w-full h-full"
               src={`https://supabase.com/_next/image?url=${image}&w=128&q=75`}
             />
           </div>
-          <p className="text-foreground text-sm font-medium">@{handle}</p>
+          <p className="text-foreground text-sm font-medium truncate">@{handle}</p>
           
-          {/* Ikon X / Twitter Hitam */}
           <div className="absolute -left-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-black">
             <svg className="h-[12px] w-[12px]" fill="white" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -165,30 +161,58 @@ const TweetCard = ({ handle, image, text, url, wrapperClass = "" }) => (
   </a>
 );
 
-// 3. Komponen Utama (Menyatukan Swiper Mobile & Marquee Desktop)
+// 3. Komponen Utama
 export default function TestimonialMarquee() {
   return (
     <div className="sm:py-18 container relative mx-auto px-6 py-16 md:py-24 lg:px-16 lg:py-24 xl:px-20 relative w-full px-0! lg:px-16! xl:px-0! pb-0! mb-16 md:mb-12 lg:mb-12 pt-6! max-w-[1400px]">
       
-      {/* --- MODE MOBILE (Memakai CSS Swiper) --- */}
-      <div className="lg:hidden -mb-32">
-        <div className="swiper swiper-initialized swiper-horizontal h-[400px] px-6! w-full overflow-visible" style={{ zIndex: 0, marginRight: '1px' }}>
-          <div className="swiper-wrapper">
-            {/* Pada mode mobile, Supabase hanya merender 13 tweet pertama */}
-            {tweets.slice(0, 13).map((tweet, i) => (
-              <div key={`mobile-${i}`} className={`swiper-slide ${i === 0 ? 'swiper-slide-active' : ''}`} style={{ marginRight: '12px' }}>
-                <TweetCard {...tweet} wrapperClass="group" />
-              </div>
-            ))}
-          </div>
+      {/* Definisi Animasi CSS */}
+      <style>
+        {`
+          /* Sembunyikan scrollbar untuk mode mobile agar lebih bersih */
+          .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+          }
+          .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+          }
+
+          /* Animasi Marquee Vertikal (Bergerak ke atas) untuk Desktop */
+          @keyframes marqueeVertical {
+            0% { transform: translateY(0%); }
+            100% { transform: translateY(-50%); }
+          }
+          .animate-marquee-vertical {
+            animation: marqueeVertical 40s linear infinite;
+          }
+        `}
+      </style>
+
+      {/* --- MODE MOBILE (Memakai Native Tailwind CSS Scroll Snap) --- */}
+      {/* 
+        Perubahan: 
+        1. Menghapus class `swiper` yang membutuhkan JS.
+        2. Menggunakan `flex overflow-x-auto` agar menyamping dan bisa di-scroll.
+        3. Menambahkan `snap-x snap-mandatory` agar kartu otomatis pas di tengah layar saat di-swipe.
+        4. Menentukan ukuran spesifik kartu `w-[85vw]` agar lebarnya proporsional di HP. 
+      */}
+      <div className="lg:hidden w-full overflow-hidden pb-4">
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 px-6 hide-scrollbar">
+          {tweets.slice(0, 13).map((tweet, i) => (
+            <div key={`mobile-${i}`} className="w-[85vw] sm:w-[350px] shrink-0 snap-center flex items-stretch">
+              <TweetCard {...tweet} wrapperClass="group w-full h-full" />
+            </div>
+          ))}
         </div>
       </div>
 
-      {/* --- MODE DESKTOP (Memakai Animasi Marquee 2 Lajur) --- */}
+      {/* --- MODE DESKTOP (Memakai Animasi CSS Vertikal) --- */}
       <div className="group overflow-hidden relative transition-all max-h-[500px] w-auto flex-nowrap hidden lg:flex">
         
         {/* Lajur 1 (Track Kiri) */}
-        <div className="columns-1 sm:columns-2 md:columns-2 lg:columns-3 xl:columns-5 gap-4 h-fit pr-4 w-screen min-w-[900px] xl:min-w-[1600px] max-w-[1600px] animate-[marquee_40000ms_linear_both_infinite] group-hover:pause motion-reduce:animate-none motion-reduce:will-change-none will-change-transform transition-transform">
+        {/* Perubahan: Mengganti class animasi bawaan dengan `animate-marquee-vertical` yang kita buat di <style> */}
+        <div className="columns-1 sm:columns-2 md:columns-2 lg:columns-3 xl:columns-5 gap-4 h-fit pr-4 w-screen min-w-[900px] xl:min-w-[1600px] max-w-[1600px] animate-marquee-vertical group-hover:pause motion-reduce:animate-none motion-reduce:will-change-none will-change-transform transition-transform">
           {tweets.map((tweet, i) => (
             <TweetCard 
               key={`track1-${i}`} 
@@ -196,10 +220,18 @@ export default function TestimonialMarquee() {
               wrapperClass={`group/tweet-card min-w-[200px] ${tweet.hideOnMobile ? 'hidden md:block' : 'block'}`} 
             />
           ))}
+          {/* Duplicate set of tweets to make the infinite loop smooth */}
+          {tweets.map((tweet, i) => (
+            <TweetCard 
+              key={`track1-dup-${i}`} 
+              {...tweet} 
+              wrapperClass={`group/tweet-card min-w-[200px] ${tweet.hideOnMobile ? 'hidden md:block' : 'block'}`} 
+            />
+          ))}
         </div>
 
-        {/* Lajur 2 (Track Kanan untuk pengulangan infinite) */}
-        <div className="columns-1 sm:columns-2 md:columns-2 lg:columns-3 xl:columns-5 gap-4 h-fit pr-4 w-screen min-w-[900px] xl:min-w-[1600px] max-w-[1600px] animate-[marquee_40000ms_linear_both_infinite] group-hover:pause motion-reduce:animate-none motion-reduce:will-change-none will-change-transform transition-transform">
+        {/* Lajur 2 (Track Kanan untuk layar sangat lebar) */}
+        <div className="columns-1 sm:columns-2 md:columns-2 lg:columns-3 xl:columns-5 gap-4 h-fit pr-4 w-screen min-w-[900px] xl:min-w-[1600px] max-w-[1600px] animate-marquee-vertical group-hover:pause motion-reduce:animate-none motion-reduce:will-change-none will-change-transform transition-transform">
           {tweets.map((tweet, i) => (
             <TweetCard 
               key={`track2-${i}`} 
@@ -207,9 +239,17 @@ export default function TestimonialMarquee() {
               wrapperClass={`group/tweet-card min-w-[200px] ${tweet.hideOnMobile ? 'hidden md:block' : 'block'}`} 
             />
           ))}
+          {/* Duplicate set of tweets to make the infinite loop smooth */}
+          {tweets.map((tweet, i) => (
+            <TweetCard 
+              key={`track2-dup-${i}`} 
+              {...tweet} 
+              wrapperClass={`group/tweet-card min-w-[200px] ${tweet.hideOnMobile ? 'hidden md:block' : 'block'}`} 
+            />
+          ))}
         </div>
 
-        {/* Overlay Efek Pudar di Bawah (Linear/Radial Gradient) */}
+        {/* Overlay Efek Pudar di Bawah */}
         <div className="absolute pointer-events-none w-full h-full max-h-[400px] lg:max-h-none inset-0 top-auto lg:bg-[radial-gradient(50%_100%_at_50%_0,transparent_0%,transparent_50%,hsl(var(--background-default))_100%)]"></div>
       
       </div>

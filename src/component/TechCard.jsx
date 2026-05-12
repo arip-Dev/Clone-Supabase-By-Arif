@@ -16,7 +16,7 @@ const templatesData = [
     description:
       "A Next.js App Router template configured with cookie-based auth using Supabase, TypeScript and Tailwind CSS.",
     href: "https://github.com/vercel/next.js/tree/canary/examples/with-supabase",
-    icons: ["nextjs", "vercel"], // Kartu ke-2 yang sebelumnya terlewat
+    icons: ["nextjs", "vercel"],
   },
   {
     title: "AI Chatbot",
@@ -53,7 +53,7 @@ const templatesData = [
 // ==========================================
 const Icons = {
   nextjs: (
-    <div title="Next.js" className="relative z-10">
+    <div title="Next.js" className="relative z-10 shrink-0">
       <svg
         role="img"
         width="55"
@@ -73,7 +73,7 @@ const Icons = {
     </div>
   ),
   stripe: (
-    <div title="Stripe" className="relative z-10">
+    <div title="Stripe" className="relative z-10 shrink-0">
       <svg
         role="img"
         width="55"
@@ -93,7 +93,7 @@ const Icons = {
     </div>
   ),
   vercel: (
-    <div title="Vercel" className="relative z-10">
+    <div title="Vercel" className="relative z-10 shrink-0">
       <svg
         role="img"
         width="55"
@@ -113,7 +113,7 @@ const Icons = {
     </div>
   ),
   openai: (
-    <div title="OpenAI" className="relative z-10">
+    <div title="OpenAI" className="relative z-10 shrink-0">
       <svg
         role="img"
         width="55"
@@ -133,7 +133,7 @@ const Icons = {
     </div>
   ),
   langchain: (
-    <div title="LangChain" className="relative z-10">
+    <div title="LangChain" className="relative z-10 shrink-0">
       <svg
         role="img"
         width="55"
@@ -153,7 +153,7 @@ const Icons = {
     </div>
   ),
   flutter: (
-    <div title="Flutter" className="relative z-10">
+    <div title="Flutter" className="relative z-10 shrink-0">
       <svg
         role="img"
         width="55"
@@ -173,7 +173,7 @@ const Icons = {
     </div>
   ),
   expo: (
-    <div title="Expo" className="relative z-10">
+    <div title="Expo" className="relative z-10 shrink-0">
       <svg
         role="img"
         width="55"
@@ -197,7 +197,6 @@ const Icons = {
 // ==========================================
 // 3. KOMPONEN BACKGROUND SVG (Grid Besar)
 // ==========================================
-// Menggunakan className aslinya dan SVG path bawaan agar pattern grid presisi 100%
 const CardBackgroundSVG = () => (
   <svg
     className="absolute w-full h-auto object-cover object-center inset-0 z-10"
@@ -242,17 +241,17 @@ const CardBackgroundSVG = () => (
 const TemplateCard = ({ href, icons, title, description }) => {
   return (
     <a
-      className="w-full h-full block font-pertama"
+      className="w-[85vw] sm:w-[350px] lg:w-full h-full block font-pertama shrink-0 snap-center"
       target="_blank"
       rel="noopener noreferrer"
       href={href}
     >
       <div className="group/panel relative rounded-lg md:rounded-xl p-px bg-background-surface-75 bg-linear-to-b from-border to-border/50 dark:to-background-surface-100 transition-all hover:shadow-md flex items-center justify-center hover:bg-none hover:bg-stronger! h-full">
         {/* Layer Dalam */}
-        <div className="relative z-10 w-full h-full rounded-[7px] md:rounded-[11px] overflow-hidden text-foreground-light bg-background-surface-75 group/panel">
-          <div className="flex flex-col justify-between h-full">
-            {/* Bagian Visual (Logo + SVG Grid) - Dipertahankan aspect-3/1 dan bg dari raw */}
-            <div className="relative w-full aspect-3/1 bg-background-default flex items-center justify-center gap-4 overflow-hidden">
+        <div className="relative z-10 w-full h-full rounded-[7px] md:rounded-[11px] overflow-hidden text-foreground-light bg-background-surface-75 group/panel flex flex-col">
+          <div className="flex flex-col justify-between h-full grow">
+            {/* Bagian Visual (Logo + SVG Grid) */}
+            <div className="relative w-full aspect-3/1 bg-background-default flex items-center justify-center gap-4 overflow-hidden shrink-0">
               {icons.map((iconName, idx) => (
                 <React.Fragment key={idx}>{Icons[iconName]}</React.Fragment>
               ))}
@@ -260,7 +259,7 @@ const TemplateCard = ({ href, icons, title, description }) => {
             </div>
 
             {/* Area Teks */}
-            <div className="p-5 flex flex-col gap-2 border-t border-muted">
+            <div className="p-5 flex flex-col gap-2 border-t border-border grow">
               <div className="flex items-start justify-between">
                 <h4 className="text-foreground text-lg">{title}</h4>
               </div>
@@ -268,13 +267,13 @@ const TemplateCard = ({ href, icons, title, description }) => {
             </div>
 
             {/* Tombol Bawah (View Template) */}
-            <div className="flex flex-col justify-between p-5 pt-0">
+            <div className="flex flex-col justify-between p-5 pt-0 shrink-0">
               <div className="flex items-stretch gap-2">
                 <button
                   data-size="tiny"
                   type="button"
                   className="relative justify-center cursor-pointer inline-flex items-center space-x-2 text-center font-pertama ease-out duration-200 rounded-md outline-hidden transition-all outline-0 focus-visible:outline-4 focus-visible:outline-offset-1 border hover:bg-background-surface-300 shadow-none focus-visible:outline-border-strong data-[state=open]:bg-background-surface-300 data-[state=open]:outline-border-strong border-transparent text-xs px-2.5 py-1 h-[26px] group overflow-hidden text-foreground-lighter group-hover/panel:text-foreground bg-transparent! p-0!"
-                  tabIndex={0}
+                  tabIndex={-1}
                 >
                   <span className="truncate font-pertama">View Template</span>
                   <div className="inline-flex items-center justify-center shrink-0 [&_svg]:h-[14px] [&_svg]:w-[14px] text-foreground-lighter">
@@ -325,37 +324,41 @@ const TemplateCard = ({ href, icons, title, description }) => {
 };
 
 // ==========================================
-// 5. KOMPONEN UTAMA (Yang akan di-export)
+// 5. KOMPONEN UTAMA
 // ==========================================
 export default function TemplatesSection() {
   return (
     <div className="font-pertama sm:py-18 container relative mx-auto px-6 py-16 md:py-24 lg:px-16 lg:py-24 xl:px-20 relative w-full px-0! lg:px-16! xl:px-20! pb-0! mb-16 md:mb-12 lg:mb-12 pt-6! max-w-[1400px]">
+      
+      {/* Definisi Style untuk Mobile Scrollbar */}
+      <style>
+        {`
+          .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+          }
+          .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+          }
+        `}
+      </style>
+
       {/* ======================= */}
-      {/* MOBILE VIEW (Swiper)  */}
+      {/* MOBILE VIEW (Scroll Snap) */}
       {/* ======================= */}
-      <div className="lg:hidden">
-        <div
-          className="swiper swiper-initialized swiper-horizontal px-6! w-full overflow-visible"
-          style={{ zIndex: 0, marginRight: "1px" }}
-        >
-          <div className="swiper-wrapper">
-            {templatesData.map((template, idx) => (
-              <div
-                key={`mobile-${idx}`}
-                className={`swiper-slide ${idx === 0 ? "swiper-slide-active" : ""}`}
-                style={{ marginRight: "12px" }}
-              >
-                <TemplateCard {...template} />
-              </div>
-            ))}
-          </div>
+      <div className="lg:hidden w-full overflow-hidden pb-4">
+        {/* Container Flex dengan Scroll Horizontal */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 px-6 hide-scrollbar h-auto pb-4 items-stretch">
+          {templatesData.map((template, idx) => (
+            <TemplateCard key={`mobile-${idx}`} {...template} />
+          ))}
         </div>
-        {/* Overlay gradient untuk Mobile (persis dari raw html) */}
+        {/* Overlay gradient untuk Mobile */}
         <div className="absolute pointer-events-none w-full h-full max-h-[400px] lg:max-h-none inset-0 top-auto lg:bg-[radial-gradient(50%_100%_at_50%_0,transparent_0%,transparent_50%,hsl(var(--background-default))_100%)]"></div>
       </div>
 
       {/* ======================= */}
-      {/* DESKTOP VIEW (Grid)   */}
+      {/* DESKTOP VIEW (Grid)     */}
       {/* ======================= */}
       <div className="hidden font-pertama lg:grid grid-cols-12 gap-5 mt-4">
         {templatesData.map((template, idx) => (
@@ -363,6 +366,7 @@ export default function TemplatesSection() {
             key={`desktop-${idx}`}
             className="col-span-12 h-full lg:col-span-6 xl:col-span-4 flex items-stretch"
           >
+            {/* Pada Desktop, class width diabaikan karena flex-1 / container grid */}
             <TemplateCard {...template} />
           </div>
         ))}
